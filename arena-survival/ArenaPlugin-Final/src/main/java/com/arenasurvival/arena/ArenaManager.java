@@ -22,6 +22,8 @@ public class ArenaManager {
 
     private final Map<UUID, ArenaPlayer> participants = new ConcurrentHashMap<>();
     private final Set<UUID> spectators = new HashSet<>();
+    // Jogadores que morreram enquanto a arena estava encerrando (ainda na tela de morte)
+    private final Map<UUID, ArenaPlayer> pendingReturn = new ConcurrentHashMap<>();
 
     private long cooldownTimer = 0;
     private long lobbyTimer    = 0;
@@ -281,21 +283,21 @@ public class ArenaManager {
 
     public boolean joinArena(Player player) {
         if (state != ArenaState.OPEN) {
-        
+            player.sendMessage(MessageUtil.get("arena-not-open")); return false;
+        }
+
         // Validações extras
         if (!player.isOnline() || player.isDead()) {
-            player.sendMessage("u00a7cVocê não pode entrar agora.");
+            player.sendMessage("§cVocê não pode entrar agora.");
             return false;
         }
-        
+
         // Checkar itens proibidos
         ProtectionListener protListener = new ProtectionListener(plugin);
         if (protListener.hasForbiddenItems(player)) {
-            player.sendMessage("u00a7cu00a7l✖ u00a7cVocê tem itens proibidos no inventário!");
-            player.sendMessage("u00a77Remova-os e tente novamente.");
+            player.sendMessage("§c§l✖ §cVocê tem itens proibidos no inventário!");
+            player.sendMessage("§7Remova-os e tente novamente.");
             return false;
-        }
-            player.sendMessage(MessageUtil.get("arena-not-open")); return false;
         }
         if (participants.containsKey(player.getUniqueId())) {
             player.sendMessage(MessageUtil.get("already-in-arena")); return false;
@@ -409,8 +411,18 @@ public class ArenaManager {
     private void returnAllPlayers() {
         for (Map.Entry<UUID, ArenaPlayer> e : participants.entrySet()) {
             Player p = Bukkit.getPlayer(e.getKey());
-            if (p != null) returnPlayer(p, e.getValue());
+            if (p == null) continue;
+            if (p.isDead()) {
+                // Jogador ainda está na tela de morte — guarda para devolver no onRespawn
+                pendingReturn.put(e.getKey(), e.getValue());
+            } else {
+                returnPlayer(p, e.getValue());
+            }
         }
+    }
+
+    public ArenaPlayer consumePendingReturn(UUID uid) {
+        return pendingReturn.remove(uid);
     }
 
     private void returnPlayer(Player player, ArenaPlayer ap) {
@@ -441,6 +453,7 @@ public class ArenaManager {
     public boolean isInArena(UUID uid)    { return participants.containsKey(uid); }
     public boolean isSpectator(UUID uid)  { return spectators.contains(uid); }
     public ArenaState getState()          { return state; }
+    public Location getSpectatorSpawn()   { return spectatorSpawn; }
     public long getCooldownTimer()        { return cooldownTimer; }
     public long getLobbyTimer()           { return lobbyTimer; }
     public int getParticipantCount()      { return participants.size(); }
