@@ -1,0 +1,136 @@
+# ============================================================
+#   ArenaSurvival - Config
+#   Plugin de Arena PvP para Arclight 1.16.5
+# ============================================================
+
+arena:
+  # Intervalo entre eventos em segundos (14400 = 4 horas)
+  cooldown: 14400
+
+  # Minimo de jogadores para o evento iniciar
+  min-players: 5
+
+  # Maximo de jogadores permitidos na arena
+  max-players: 30
+
+  # Tempo de lobby em segundos (tempo de espera para inscricoes)
+  lobby-wait: 120
+
+  # Tempo de contagem regressiva antes do combate iniciar (em segundos)
+  countdown: 10
+
+  # Spawn do lobby (configurado via /arena setlobby)
+  lobby-spawn:
+    world: world
+    x: 0.0
+    y: 64.0
+    z: 0.0
+    yaw: 0.0
+    pitch: 0.0
+
+  # Spawn dentro da arena (configurado via /arena setspawn)
+  arena-spawn:
+    world: world
+    x: 100.0
+    y: 64.0
+    z: 100.0
+    yaw: 0.0
+    pitch: 0.0
+
+  # Spawn dos espectadores (eliminados assistem daqui)
+  # Configure com: /ad espectador
+  spectator-spawn:
+    world: world
+    x: 0.0
+    y: 80.0
+    z: 0.0
+    yaw: 0.0
+    pitch: 30.0
+
+# ============================================================
+#   ITEM DE RECOMPENSA DO VENCEDOR
+#   Configure o item que o campeão vai receber
+# ============================================================
+reward:
+  # Material do item (nome do enum do Bukkit Material)
+  material: DIAMOND
+  # Quantidade
+  amount: 5
+  # Nome customizado (suporta &codes de cor)
+  name: "&6&l⚔ Diamante do Campeão"
+  # Lore do item (lista de linhas)
+  lore:
+    - "&7Conquistado na Arena PvP"
+    - "&8» &eVencedor da Arena"
+    - "&8» &c{date}"
+    - "&8» &fContra {players} jogadores"
+  # Encantamentos: nome_encantamento:nivel
+  enchantments: []
+  # Tornar o item inquebravel
+  unbreakable: false
+  # Flags do item (esconde atributos, encantamentos, etc)
+  item-flags:
+    - HIDE_ATTRIBUTES
+
+# ============================================================
+#   MENSAGENS
+# ============================================================
+messages:
+  prefix: "&8[&c&lArena&8] &r"
+  arena-open: "&aA Arena PvP está aberta! Digite &e/arena join &apara participar!"
+  arena-cancelled: "&cEvento cancelado. Jogadores insuficientes. Próximo evento em {time}."
+  arena-starting: "&eA batalha começa em &c{seconds} &esegundos!"
+  arena-started: "&c&lA BATALHA COMEÇOU! Que o melhor vença!"
+  player-joined: "&a{player} &eentrou na arena! &7({current}/{min} jogadores)"
+  player-left: "&c{player} &esaiu da arena."
+  player-eliminated: "&c☠ {player} &rfoi eliminado! &7Restam {remaining} jogadores."
+  winner: "&6&l🏆 {player} &r&evenceu a Arena PvP com {kills} eliminações!"
+  winner-broadcast: "&e&l★ &6&l{player} &r&edominou a Arena e ganhou: &a{reward}&e! &e&l★"
+  cooldown-info: "&eA próxima arena abre em &c{time}&e."
+  not-enough-players: "&cAinda não há jogadores suficientes. &7({current}/{min})"
+  already-in-arena: "&cVocê já está na arena."
+  not-in-arena: "&cVocê não está na arena."
+  arena-not-open: "&cA arena não está aberta no momento."
+  arena-full: "&cA arena está cheia! ({max} jogadores)"
+  inventory-saved: "&aO seu inventário foi guardado e será devolvido ao sair."
+  no-permission: "&cVocê não tem permissão para isso."
+  config-reloaded: "&aConfiguração recarregada!"
+  lobby-set: "&aLobby da arena definido na sua posição atual."
+  spawn-set: "&aSpawn da arena definido na sua posição atual."
+
+# ============================================================
+#   PROTEÇÕES
+# ============================================================
+protections:
+  # Bloquear dano antes da batalha começar
+  prevent-damage-in-lobby: true
+  
+  # Bloquear comandos durante a batalha
+  block-commands-in-battle: true
+  blocked-commands:
+    - spawn
+    - home
+    - tp
+    - warp
+    - back
+    - tpa
+    - tphere
+    - lobby
+  
+  # Checar itens proibidos ao entrar
+  check-forbidden-items: false
+  forbidden-items:
+    - ELYTRA
+    - TOTEM_OF_UNDYING
+    - ENCHANTED_GOLDEN_APPLE
+  
+  # Punir desconexão durante batalha
+  punish-disconnect: true
+
+# ============================================================
+#   SISTEMA DE STATS
+# ============================================================
+stats:
+  enabled: true
+  save-on-end: true
+  # Stats salvas em: plugins/ArenaSurvival/stats.json

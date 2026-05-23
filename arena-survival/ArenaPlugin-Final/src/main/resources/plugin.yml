@@ -1,0 +1,29 @@
+name: ArenaSurvival
+version: 2.0.0
+main: com.arenasurvival.ArenaPlugin
+api-version: 1.16
+description: Arena PvP - Last man standing wins configurable reward item
+author: ArenaPlugin
+
+commands:
+  entrar:
+    description: Entrar na arena PvP
+    usage: /entrar
+  sair:
+    description: Sair da arena ou do modo espectador
+    usage: /sair
+  arena:
+    description: Ver o status atual da arena
+    usage: /arena
+  ad:
+    description: Comandos admin da arena
+    usage: /ad <lobby|spawn|espectador|abrir|iniciar|parar|cooldown|minimo|reload>
+    aliases: [arenaadmin]
+
+permissions:
+  arenasurvival.join:
+    description: Permite entrar na arena
+    default: true
+  arenasurvival.admin:
+    description: Permite usar comandos admin
+    default: op
